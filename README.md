@@ -48,3 +48,5 @@ publish `/viz/map`, `/viz/global_costmap`, and `/viz/local_costmap`; the robot's
 The RViz `2D Pose Estimate` and `2D Goal Pose` tools publish to `/initialpose`
 and `/goal_pose`. The live robot `bt_navigator` subscribes to `/goal_pose`.
 MoveIt controls connect to the robot's existing MoveIt services and actions.
+When the manipulation table tracker is running, the RViz profile also renders
+its stable table collision model from `/table_markers`.

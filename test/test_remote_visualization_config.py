@@ -81,6 +81,22 @@ def test_rviz_uses_bounded_live_cloud_and_native_interaction_topics():
     assert motion_planning["Class"] == "moveit_rviz_plugin/MotionPlanning"
     assert motion_planning["Planning Scene Topic"] == "monitored_planning_scene"
 
+    box_marker = displays_by_name["Box Marker"]
+    assert box_marker["Class"] == "rviz_default_plugins/MarkerArray"
+    assert box_marker["Namespaces"]["localized_box"] is True
+    assert box_marker["Topic"]["Value"] == "/box_markers"
+    assert box_marker["Topic"]["Depth"] == 5
+    assert box_marker["Topic"]["Durability Policy"] == "Volatile"
+    assert box_marker["Topic"]["Reliability Policy"] == "Reliable"
+
+    table_marker = displays_by_name["Table Marker"]
+    assert table_marker["Class"] == "rviz_default_plugins/MarkerArray"
+    assert table_marker["Namespaces"]["collision_table"] is True
+    assert table_marker["Topic"]["Value"] == "/table_markers"
+    assert table_marker["Topic"]["Depth"] == 1
+    assert table_marker["Topic"]["Durability Policy"] == "Transient Local"
+    assert table_marker["Topic"]["Reliability Policy"] == "Reliable"
+
     tools = configuration["Visualization Manager"]["Tools"]
     topics_by_class = {
         tool["Class"]: tool["Topic"]["Value"] for tool in tools if "Topic" in tool
