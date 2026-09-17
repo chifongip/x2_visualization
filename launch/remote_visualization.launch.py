@@ -26,7 +26,7 @@ def generate_launch_description():
         [
             DeclareLaunchArgument(
                 "pcd_file",
-                default_value="/home/ubuntu/x2_ws/2026-08-18-Lab_voxel_0_05m.pcd",
+                default_value="/home/ubuntu/x2_ws/2026-09-11-Lab_voxel_0_05m.pcd",
                 description="Local static PCD map rendered by RViz.",
             ),
             DeclareLaunchArgument(
